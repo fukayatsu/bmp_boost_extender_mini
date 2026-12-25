@@ -7,6 +7,30 @@ torabo-tsuki-lpのようなBMP Boostを搭載するキーボードに対し、�
 <img src="./imgs/bmp-boost-extender_mini.jpg" height="200"> 
 <img src="./imgs/on_bmp_boost.jpg" height="200"> 
 
+## このリポジトリ(fork)について
+このリポジトリは [ngsyst/bmp_boost_extender_mini](https://github.com/ngsyst/bmp_boost_extender_mini) のforkです。FFCを挿しやすくするため、FFCコネクタを基板中央から基板の端へ移動しています。
+
+> [!WARNING]
+> コネクタ位置を変更した基板は **実物での動作検証がまだ済んでいません**。検証が終わるまではfork元へのフィードバック(Pull Request等)は行わない想定です。検証済みの基板が必要な場合はfork元のデータを利用してください。
+
+### 元になっている基板
+| 基板 | 作者 | 概要 |
+| --- | --- | --- |
+| [BMP Boost](https://github.com/sekigon-gonnoc/BLE-Micro-Pro/tree/master/bmp-boost) | せきごん氏 | DC-DC昇圧コンバータを搭載し、電池1本(0.7V〜)で動作するnRF52開発ボード。Pro Micro互換ピンに加えて追加IOポートを持つ |
+| [BMP Boost Extender](https://github.com/sekigon-gonnoc/BLE-Micro-Pro/tree/master/bmp-boost#bmp-boost%E7%94%A8%E6%8B%A1%E5%BC%B5%E3%83%9C%E3%83%BC%E3%83%89) | せきごん氏 | 追加IOポートを利用してBMP Boostの背面に搭載できる単四電池基板。オプションでFFC変換基板を取り付けられる |
+| [BMP Boost Extender Mini](https://github.com/ngsyst/bmp_boost_extender_mini) (fork元) | ngsyst氏 | BMP Boost ExtenderのFFC変換部分だけを取り出して小型化した基板 |
+| このリポジトリ | fukayatsu | fork元のFFCコネクタを基板の端へ移動したもの |
+
+### fork元からの変更点
+- FFCコネクタを基板中央から、FFC差し込み口側の基板端(USBコネクタ側の辺)へ約6.8mm移動しました。コネクタの向き・ピンアサイン・基板外形・コンスルー用の穴位置は変更していません。
+- コネクタの移動に合わせて配線を引き直しました。コネクタ直下のGND/SCLK/SDIOの配線形状はfork元のままです。CSは裏面を通して直接スルーホールへ接続するようにし、ビアが2個から1個になりました。
+- シルクの基板名を上辺から下側へ移動しました。
+- 引き直した配線に合わせてティアドロップを付け直しました。
+- 基板データをKiCad 10で保存したため、KiCad 9以前では開けません(fork元はKiCad 9形式)。
+- [pcb/jlcpcb](./pcb/jlcpcb) 以下のガーバー・ドリル・CPLファイルを変更後の基板から再生成しました。
+
+以降の説明・写真は、特記のない限りfork元のものをそのまま残しています(写真はコネクタ移動前の基板です)。
+
 ### 関連リンク
 - [BMP Boost](https://github.com/sekigon-gonnoc/BLE-Micro-Pro/tree/master/bmp-boost)
 - [BMP Boost Extender](https://github.com/sekigon-gonnoc/BLE-Micro-Pro/tree/master/bmp-boost#bmp-boost%E7%94%A8%E6%8B%A1%E5%BC%B5%E3%83%9C%E3%83%BC%E3%83%89)
@@ -24,6 +48,12 @@ torabo-tsuki-lpのようなBMP Boostを搭載するキーボードに対し、�
 ### 回路パターン
 FFCへの回路設計は基本的にBMP Boost Extenderと同じです。GNDはBMP Boost追加IOポートのGNDピンへ接続されるように変更しています。
 詳しくは以下の図や基板データを参照してください。
+
+コネクタ移動後(このリポジトリの基板データ。赤: 表面、青: 裏面):
+
+<img src="./imgs/circuit_pattern_edge.png" width="500"> 
+
+コネクタ移動前(fork元):
 
 <img src="./imgs/circuit_pattern.jpg" width="500"> 
 
